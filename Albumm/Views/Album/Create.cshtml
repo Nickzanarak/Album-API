@@ -1,0 +1,93 @@
+﻿@model Albumm.Models.Album
+
+<div class="container">
+    <h1 class="mb-4">Create New Album</h1>
+
+    <form asp-action="Create" method="post" enctype="multipart/form-data" id="albumForm">
+        <input type="hidden" name="previewBase64" value="@ViewBag.PreviewImage" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        @* --- ส่วนข้อมูลหลักของ Album --- *@
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Album Name</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        </div>
+
+        @* --- ส่วนจัดการรูปภาพ  --- *@
+        <div class="mb-3">
+            <label class="form-label">Cover Photo:</label>
+            <div class="input-group">
+                <input type="file" name="uploadFile" class="form-control" accept=".jpg,.jpeg,.png,.gif"
+                       onchange="document.getElementById('btnPreview').click()" />
+
+                @* ปุ่มสำหรับกดเพื่อส่งรูปไปให้ Server ประมวลผล Preview *@
+                <button type="submit" name="actionType" value="preview" id="btnPreview"
+                        style="display:none" formnovalidate>
+                    อัปโหลดเพื่อดูรูป
+                </button>
+            </div>
+            <div class="text-danger small">@Html.ValidationMessage("uploadFile")</div>
+
+            <div class="mt-2">
+                @if (ViewBag.PreviewImage != null)
+                {
+                    <img src="@ViewBag.PreviewImage" style="width: 150px; height: 150px; object-fit: cover; border: 1px solid #ddd; border-radius: 5px;" />
+                }
+                else
+                {
+                    <div class="text-muted small">กรุณาเลือกรูปภาพ</div>
+                }
+            </div>
+        </div>
+
+        <hr />
+
+        @* ส่วนตารางจัดการเพลง *@
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5>Songs</h5>
+            <button type="submit" name="actionType" value="addRow" class="btn btn-primary" formnovalidate>
+                เพิ่มแถวเพลง
+            </button>
+        </div>
+
+        <table class="table table-bordered bg-white" id="songsTable">
+            <thead class="table-light">
+                <tr>
+                    <th>ชื่อเพลง</th>
+                    <th style="width: 100px;" class="text-center">จัดการ</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model?.Songs != null)
+                {
+                    @for (int i = 0; i < Model.Songs.Count; i++)
+                    {
+                        <tr>
+                            <td>
+                                <input asp-for="Songs[i].Name" class="form-control" placeholder="กรอกชื่อเพลง..." />
+                                <span asp-validation-for="Songs[i].Name" class="text-danger"></span>
+                            </td>
+                            <td class="text-center">
+                                
+                                <button type="submit" name="actionType" value="removeRow-@i" class="btn btn-danger btn-sm" formnovalidate>
+                                    ลบ
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+
+        <div class="mt-4">
+            <button type="submit" name="actionType" value="save" class="btn btn-success px-4">Save</button>
+            <a asp-action="Index" class="btn btn-secondary px-4">Back</a>
+        </div>
+    </form>
+</div>

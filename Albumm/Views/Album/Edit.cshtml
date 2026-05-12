@@ -1,0 +1,93 @@
+﻿@model Albumm.Models.Album
+
+<div class="container">
+    <h1>Edit Album</h1>
+
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        @* บังคับส่ง Id ของ Album กลับไปเสมอ *@
+        <input type="hidden" asp-for="Id" />
+        @* เก็บค่ารูป Preview ใหม่ที่เพิ่งเลือก (ถ้ามี) *@
+        <input type="hidden" name="previewBase64" value="@ViewBag.PreviewImage" />
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Name</label>
+            <input asp-for="Name" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Cover Photo</label>
+            <div class="d-flex align-items-center gap-3">
+                <div style="flex-shrink: 0;">
+                    @if (!string.IsNullOrEmpty(ViewBag.PreviewImage as string))
+                    {
+                        @* แสดงรูปใหม่ที่เพิ่งเลือกและผ่านการประมวลผลจาก Server *@
+                        <img src="@ViewBag.PreviewImage" class="img-thumbnail" style="width: 150px; height: 150px; object-fit: cover;" />
+                    }
+                    else if (Model.File != null && !string.IsNullOrEmpty(Model.File.FilePath))
+                    {
+                        @* แสดงรูปเดิมที่มีอยู่ในฐานข้อมูล *@
+                        <img src="@Model.File.FilePath" class="img-thumbnail" style="width: 150px; height: 150px; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <div class="text-muted border d-flex align-items-center justify-content-center bg-light" style="width: 150px; height: 150px;">No Photo</div>
+                    }
+                </div>
+
+                <div class="flex-grow-1">
+                    @* Auto-submit เมื่อเลือกไฟล์ใหม่ *@
+                    <input type="file" name="uploadFile" class="form-control" accept=".jpg, .jpeg, .png, .gif"
+                           onchange="document.getElementById('btnPreview').click()" />
+
+                    <button type="submit" name="actionType" value="preview" id="btnPreview" style="display:none" formnovalidate>Preview</button>
+                </div>
+            </div>
+        </div>
+
+        <hr />
+        <div class="d-flex justify-content-between align-items-center">
+            <h5>Songs:</h5>
+            @* เปลี่ยนปุ่มเพิ่มเป็น submit *@
+            <button type="submit" name="actionType" value="addRow" class="btn btn-primary" formnovalidate>เพิ่มเพลง</button>
+        </div>
+
+        <table class="table table-bordered mt-2">
+            <thead class="table-light">
+                <tr>
+                    <th>ชื่อเพลง</th>
+                    <th style="width: 100px;" class="text-center">จัดการ</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Songs != null)
+                {
+                    @for (int i = 0; i < Model.Songs.Count; i++)
+                    {
+                        <tr>
+                            <td>
+                                
+                                <input type="hidden" asp-for="Songs[i].Id" />
+                                <input asp-for="Songs[i].Name" class="form-control" />
+                            </td>
+                            <td class="text-center">
+                                
+                                <button type="submit" name="actionType" value="removeRow-@i" class="btn btn-danger btn-sm" formnovalidate>Delete</button>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+
+        <div class="mt-3">
+            <button type="submit" name="actionType" value="save" class="btn btn-success">Save Changes</button>
+            <a asp-action="Index" class="btn btn-secondary">Back</a>
+        </div>
+    </form>
+</div>
+
