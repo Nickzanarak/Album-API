@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Albumm.Models
+namespace Albumm.Domain.Entities
 {
     public partial class Album
     {

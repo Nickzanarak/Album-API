@@ -2,7 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Albumm.Models
+namespace Albumm.Domain.Entities
 {
     [Table("File")] 
     public partial class File

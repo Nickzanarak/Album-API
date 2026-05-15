@@ -1,7 +1,6 @@
-using Albumm.Models;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Albumm.Controllers
+namespace Albumm.Presentation.Controllers
 {
     [Route("[controller]")]
     [ApiController]

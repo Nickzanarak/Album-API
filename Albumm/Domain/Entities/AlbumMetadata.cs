@@ -1,6 +1,6 @@
 using System;
 
-namespace Albumm.Models
+namespace Albumm.Domain.Entities
 {
     public partial class Album
     {

@@ -1,6 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using Albumm.Domain.Entities;
 
-namespace Albumm.Models
+namespace Albumm.Infrastructure.Persistence
 {
     public partial class AppDbContext : DbContext
     {
@@ -8,13 +9,13 @@ namespace Albumm.Models
 
         public DbSet<Album> Albums { get; set; }
         public DbSet<Song> Songs { get; set; }
-        public DbSet<Albumm.Models.File> Files { get; set; }
+        public DbSet<Albumm.Domain.Entities.File> Files { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Album>().ToTable("Album");
             modelBuilder.Entity<Song>().ToTable("Song");
-            modelBuilder.Entity<Albumm.Models.File>().ToTable("File");
+            modelBuilder.Entity<Albumm.Domain.Entities.File>().ToTable("File");
 
             modelBuilder.Entity<Album>()
                 .HasOne(a => a.File)

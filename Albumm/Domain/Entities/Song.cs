@@ -1,7 +1,7 @@
 ﻿using System;
-namespace Albumm.Models
+namespace Albumm.Domain.Entities
 {
-    public partial class Song // เติม partial เพื่อให้สามารถแยกไฟล์เขียน Logic เพิ่มเติมได้ในอนาคต
+    public partial class Song
     {
         public int Id { get; set; }
         public int AlbumId { get; set; }
